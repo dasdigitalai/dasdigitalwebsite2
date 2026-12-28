@@ -2,6 +2,7 @@ import { ArrowRight, Check, PhoneCall } from "lucide-react";
 import SiteHeader from "../_components/SiteHeader";
 import SiteFooter from "../_components/SiteFooter";
 import LeadForm from "../_components/LeadForm";
+import { PRO_PLAN } from "../_components/proPlan";
 import { CONTACT, LOCATION, PROVIDER, SITE_URL, breadcrumbs } from "../_components/site";
 
 const path = "/pricing";
@@ -25,7 +26,7 @@ const SALE = {
 };
 export const revalidate = 3600;
 
-// Every price on the site lives here. Keep it in sync with /ai-receptionist's FAQ, public/llms.txt
+// Every price on the site lives here, except AI Receptionist Pro (_components/proPlan.js). Keep it in sync with /ai-receptionist's FAQ, public/llms.txt
 // and the ticker bar when a price changes.
 const PLANS = [
   {
@@ -34,6 +35,7 @@ const PLANS = [
     href: "/ai-receptionist",
     blurb: "Answers every call you can't get to, day or night, and texts you the details.",
     setupNote: "Plus one-time setup fee",
+    offer: { href: "/riley", label: "See the Pro offer: half-off setup and a booked-job guarantee" },
     tiers: [
       {
         name: "Starter",
@@ -50,14 +52,16 @@ const PLANS = [
       },
       {
         name: "Pro",
-        price: "$349",
+        price: `$${PRO_PLAN.monthly}`,
         unit: "/month",
+        extra: `One-time setup $${PRO_PLAN.setup}, regularly $${PRO_PLAN.setupRegular}`,
         highlight: true,
         features: [
           "Everything in Starter",
           "Qualifies new leads: asks what they need, when and where, so you know who to call back first",
           "Books appointments, estimates and reservations on your calendar",
           "Every lead logged to a Google Sheet you can check anytime",
+          "Follows up on estimates, and texts customers for a review after the job",
           "Takes orders and service requests and texts them to you or your team",
           "AI email responder: answers website and email inquiries in minutes, in your voice",
           "Monthly report: calls answered, leads captured and what they were worth",
@@ -296,6 +300,13 @@ export default function Page() {
               </div>
 
               {plan.note ? <p className="mt-6 text-sm text-slate-600">{plan.note}</p> : null}
+              {plan.offer ? (
+                <p className="mt-3 text-sm">
+                  <a href={plan.offer.href} className="font-semibold text-purple-700 hover:text-purple-800">
+                    {plan.offer.label} <ArrowRight className="inline h-4 w-4" aria-hidden="true" />
+                  </a>
+                </p>
+              ) : null}
               {plan.href ? (
                 <p className="mt-3 text-sm">
                   <a href={plan.href} className="font-semibold text-purple-700 hover:text-purple-800">

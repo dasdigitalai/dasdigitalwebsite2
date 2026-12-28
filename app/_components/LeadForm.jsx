@@ -12,7 +12,12 @@ const field =
 
 // The contact form. Shows "thank you" only once the server confirms the
 // inquiry was saved; otherwise it asks the visitor to call or email instead.
-export default function LeadForm() {
+// Pages about one service can preselect it and reword the message box.
+export default function LeadForm({
+  defaultService = "Not sure yet",
+  messageLabel = "Tell us a little about your project",
+  messagePlaceholder = "For example: we miss calls after 5 pm and our website is out of date.",
+}) {
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   async function onSubmit(e) {
@@ -53,13 +58,13 @@ export default function LeadForm() {
         <Field label="Phone" name="phone" type="tel" autoComplete="tel" />
         <label className="grid gap-1.5 text-sm sm:col-span-2">
           <span className="font-medium text-slate-800">What can we help with?</span>
-          <select name="service" defaultValue="Not sure yet" className={field}>
+          <select name="service" defaultValue={defaultService} className={field}>
             {SERVICE_OPTIONS.map((o) => <option key={o}>{o}</option>)}
           </select>
         </label>
         <label className="grid gap-1.5 text-sm sm:col-span-2">
-          <span className="font-medium text-slate-800">Tell us a little about your project <span className="text-purple-700">*</span></span>
-          <textarea name="message" required rows={4} className={`${field} resize-y`} placeholder="For example: we miss calls after 5 pm and our website is out of date." />
+          <span className="font-medium text-slate-800">{messageLabel} <span className="text-purple-700">*</span></span>
+          <textarea name="message" required rows={4} className={`${field} resize-y`} placeholder={messagePlaceholder} />
         </label>
         <div className="sm:col-span-2"><TipsOptIn /></div>
         {/* Hidden from people; bots that fill it are ignored. */}

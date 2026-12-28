@@ -1,6 +1,8 @@
 // Shared site facts: used by the header, footer, sitemap, structured data, and the service pages' links.
 export const SITE_URL = "https://dasdigitalai.com";
 
+// The Riley demo agent (Retell) answers this number.
+export const RILEY_PHONE = { display: "(561) 220-9234", tel: "+15612209234" };
 export const CONTACT = {
   email: "info@dasdigitalai.com",
   phone: "+1-954-673-3041",
