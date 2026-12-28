@@ -2,14 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Loader2, Mic, MicOff, Phone, PhoneOff, RotateCcw } from "lucide-react";
+import { RILEY_PHONE } from "./site";
 
 // Live "Talk to Riley" demo: a browser voice call with the DAS Digital AI receptionist through Retell.
 // Uses a Retell public key (safe in the browser, limited to our domains in the Retell dashboard),
 // fetched from /api/retell-config when the page loads. The private Retell API key is never used here.
 // Riley's 3-minute limit is set on the agent in Retell.
 const MAX_SECONDS = 180;
-// The same Riley demo agent also answers this phone number.
-const RILEY_PHONE = { display: "(561) 220-9234", tel: "+15612209234" };
 
 const btnPrimary =
   "inline-flex items-center justify-center gap-2 rounded-lg bg-purple-700 px-6 py-3 text-sm font-semibold text-white hover:bg-purple-800 disabled:cursor-not-allowed disabled:opacity-60 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-purple-600";

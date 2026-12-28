@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 import { Pause, Play } from "lucide-react";
 import { CONTACT } from "./site";
 
@@ -18,10 +19,14 @@ const ITEMS = [
   { text: "Serving Palm Beach, Broward and Miami-Dade", href: "/about" },
 ];
 
+// Pages with a single offer, where the bar's other links would compete with it.
+const HIDDEN_ON = ["/riley"];
+
 const SHOW_FOR_MS = 60_000;
 const STARTED_KEY = "ticker-started";
 
 export default function TickerBar() {
+  const hidden = HIDDEN_ON.includes(usePathname());
   const [paused, setPaused] = useState(false);
   // null until we know how long it has been showing this visit, so it never flashes for returning pages.
   const [visible, setVisible] = useState(null);
@@ -52,13 +57,13 @@ export default function TickerBar() {
 
   // Keep the footer clear of the bar only while it's showing.
   useEffect(() => {
-    document.body.style.paddingBottom = visible ? "2.5rem" : "";
+    document.body.style.paddingBottom = visible && !hidden ? "2.5rem" : "";
     return () => {
       document.body.style.paddingBottom = "";
     };
-  }, [visible]);
+  }, [visible, hidden]);
 
-  if (!visible) return null;
+  if (!visible || hidden) return null;
 
   return (
     <div

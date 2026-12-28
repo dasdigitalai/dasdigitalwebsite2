@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { PRO_PLAN } from "./proPlan";
 
 // ROI scenarios for the AI receptionist and Local Visibility plans.
 // Every input is an assumption the visitor can change; nothing here is a promise.
@@ -8,7 +9,7 @@ import { useState } from "react";
 const PLANS = {
   receptionist: [
     { key: "starter", label: "Starter, $199/mo", cost: 199 },
-    { key: "pro", label: "Pro, $349/mo", cost: 349 },
+    { key: "pro", label: `Pro, $${PRO_PLAN.monthly}/mo`, cost: PRO_PLAN.monthly },
   ],
   visibility: [
     { key: "essentials", label: "Essentials, $349/mo", cost: 349 },

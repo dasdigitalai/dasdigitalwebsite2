@@ -1,5 +1,7 @@
 import IndustryLanding from "../_components/IndustryLanding";
+import { ArrowRight } from "lucide-react";
 import RileyDemo from "../_components/RileyDemo";
+import { PRO_PLAN } from "../_components/proPlan";
 
 const path = "/ai-receptionist";
 const description =
@@ -23,6 +25,7 @@ export default function Page() {
       serviceType="AI receptionist"
       showAreas
       top={<RileyDemo className="pb-4 pt-8 sm:pt-12" />}
+      afterHero={<RileyOffer />}
       problems={{
         title: "What a missed call really costs",
         items: [
@@ -57,8 +60,29 @@ export default function Page() {
         { q: "Can I still answer calls myself?", a: "Yes. You choose when it picks up: after a few rings, after hours, or all the time." },
         { q: "Do I need a new phone number?", a: "Usually not. We can forward your existing number to the AI receptionist when you don't answer." },
         { q: "Can it answer calls in Spanish?", a: "Yes. We can set it up to greet callers and take their details in Spanish as well as English." },
-        { q: "What does it cost?", a: "Plans start at $199 a month for up to 300 call minutes. The Pro plan, which adds lead qualifying, booking, lead tracking and an AI email responder, is $349 a month. (Plus one-time setup fee.) It's month-to-month, and the full details are on our pricing page. Found us on dasdigitalai.com? Mention it when you reach out and we'll waive your setup fee (one waiver per client)." },
+        { q: "What does it cost?", a: `Plans start at $199 a month for up to 300 call minutes. The Pro plan, which adds lead qualifying, booking, lead tracking, estimate follow-up, review requests and an AI email responder, is $${PRO_PLAN.monthly} a month. Pro setup is $${PRO_PLAN.setup} one time (regularly $${PRO_PLAN.setupRegular}); Starter also has a one-time setup fee. It's month-to-month, and the full details are on our pricing page.` },
       ]}
     />
+  );
+}
+
+function RileyOffer() {
+  return (
+    <section className="bg-purple-700 text-white">
+      <div className="mx-auto flex max-w-6xl flex-col gap-5 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <h2 className="text-2xl font-bold tracking-tight">Five booked jobs in 30 days, or month 2 is free</h2>
+          <p className="mt-1 text-purple-100">
+            Setup is ${PRO_PLAN.setup} (regularly ${PRO_PLAN.setupRegular}), then ${PRO_PLAN.monthly} a month. Conditions apply.
+          </p>
+        </div>
+        <a
+          href="/riley"
+          className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-purple-800 hover:bg-purple-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+        >
+          See the Riley offer <ArrowRight className="h-4 w-4" aria-hidden="true" />
+        </a>
+      </div>
+    </section>
   );
 }
